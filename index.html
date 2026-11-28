@@ -435,6 +435,23 @@ footer {
 }
 footer span { color: var(--accent); }
 
+
+/* ─── ADDITIONAL PROFESSIONAL SECTIONS ───────── */
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.detail-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 28px; transition: all 0.3s; backdrop-filter: blur(10px);
+}
+.detail-card:hover { transform: translateY(-4px); border-color: var(--border2); box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
+.detail-card h3 { color: var(--text); font: 700 1.05rem var(--font-display); margin-bottom: 10px; }
+.detail-card p, .detail-card li { color: var(--text2); font-size: 0.94rem; line-height: 1.75; }
+.detail-card ul { padding-left: 19px; margin-top: 8px; }
+.detail-kicker { color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 9px; }
+.case-study { max-width: 900px; margin: 0 auto; }
+.case-study .detail-card { margin-bottom: 16px; }
+.cv-action { display: flex; justify-content: center; margin-top: 28px; }
+.cv-action a { display: inline-flex; align-items: center; gap: 9px; }
+
 /* ─── REVEAL ANIMATIONS ─────────────── */
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
@@ -479,21 +496,28 @@ footer span { color: var(--accent); }
   <ul class="nav-links">
     <li><a href="#hero">Home</a></li>
     <li><a href="#about">About</a></li>
+    <li><a href="#objective">Objective</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#case-study">Case Study</a></li>
     <li><a href="#education">Education</a></li>
-    <li><a href="#contact" class="nav-cta">Contact</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#resume" class="nav-cta">CV</a></li>
   </ul>
-  <div class="hamburger" id="hamburger">
+  <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
     <span></span><span></span><span></span>
-  </div>
+  </button>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
   <a href="#hero">Home</a>
   <a href="#about">About</a>
-  <a href="#skills">Skills</a>
+  <a href="#objective">Career Objective</a>
+  <a href="#skills">Technical Skills</a>
   <a href="#projects">Projects</a>
+  <a href="#case-study">Project Case Study</a>
   <a href="#education">Education</a>
+  <a href="#certifications">Courses</a>
+  <a href="#resume">Resume / CV</a>
   <a href="#contact">Contact</a>
 </div>
 
@@ -510,10 +534,10 @@ footer span { color: var(--accent); }
       Fahad<br/><span class="grad">Ali</span>
     </h1>
     <p class="hero-title reveal reveal-delay-2">
-      <span>Backend Developer</span> &nbsp;·&nbsp; Java &amp; Spring Boot Engineer
+      <span>Backend Developer</span> &nbsp;·&nbsp; Java &amp; Spring Boot Developer
     </p>
     <p class="hero-desc reveal reveal-delay-3">
-      Building scalable, event-driven microservices and secure backend systems that power real-world applications at enterprise scale.
+      Software Engineering student focused on Java backend development, Spring Boot and building practical backend applications.
     </p>
     <div class="hero-actions reveal reveal-delay-4">
       <a href="#projects" class="btn-primary">
@@ -527,8 +551,8 @@ footer span { color: var(--accent); }
     </div>
     <div class="hero-stats reveal">
       <div class="stat-item">
-        <div class="stat-num">2+</div>
-        <div class="stat-label">Backend Projects</div>
+        <div class="stat-num">2</div>
+        <div class="stat-label">Featured Projects</div>
       </div>
       <div class="stat-item">
         <div class="stat-num">10+</div>
@@ -560,9 +584,9 @@ footer span { color: var(--accent); }
   </div>
   <div class="about-grid">
     <div class="about-text">
-      <p class="reveal">I'm a <strong>Backend Developer</strong> with solid knowledge of <strong>event-driven microservices architecture</strong> and practical hands-on experience in Java, Spring Boot, Spring Security, Hibernate, and MySQL.</p>
-      <p class="reveal reveal-delay-1">I specialize in designing and developing <strong>scalable backend systems</strong> using secure, modular architectures — capable of implementing RESTful APIs, JWT-based authentication, and integrating third-party services such as payment gateways.</p>
-      <p class="reveal reveal-delay-2">Familiar with database optimization, system reliability, and applying <strong>clean code principles</strong> to deliver maintainable, high-quality solutions for enterprise applications.</p>
+      <p class="reveal">I'm a <strong>Software Engineering student</strong> at the University of Sindh with a strong interest in <strong>Java backend development</strong>. I am building my skills through university coursework, practical coding and personal projects.</p>
+      <p class="reveal reveal-delay-1">My current learning focus includes Java, Spring Boot, databases, REST APIs and the fundamentals of backend application design. I enjoy understanding how systems work and turning requirements into structured software solutions.</p>
+      <p class="reveal reveal-delay-2">I value <strong>continuous learning, problem-solving, clean code and teamwork</strong>. My career direction is to grow as a Java backend developer and gradually deepen my knowledge of distributed and cloud-based systems.</p>
       <div class="about-chips reveal reveal-delay-3">
         <span class="chip">Java</span>
         <span class="chip">Spring Boot</span>
@@ -577,7 +601,7 @@ footer span { color: var(--accent); }
         <div class="info-icon">📍</div>
         <div>
           <div class="info-label">Location</div>
-          <div class="info-value">Karachi, Pakistan</div>
+          <div class="info-value">Hyderabad, Pakistan</div>
         </div>
       </div>
       <div class="info-row">
@@ -598,14 +622,14 @@ footer span { color: var(--accent); }
         <div class="info-icon">💼</div>
         <div>
           <div class="info-label">LinkedIn</div>
-          <div class="info-value"><a href="https://www.linkedin.com/in/fahad-a-a22120317/" target="_blank">linkedin.com/in/fahad-ali</a></div>
+          <div class="info-value"><a href="https://www.linkedin.com/in/fahad-a-a22120317/" target="_blank" rel="noopener noreferrer">linkedin.com/in/fahad-ali</a></div>
         </div>
       </div>
       <div class="info-row">
         <div class="info-icon">⚡</div>
         <div>
           <div class="info-label">GitHub</div>
-          <div class="info-value"><a href="#" target="_blank">github.com/fahad-ali</a></div>
+          <div class="info-value"><a href="https://github.com/Fahad-Ali3" target="_blank" rel="noopener noreferrer">github.com/Fahad-Ali3</a></div>
         </div>
       </div>
       <div class="info-row">
@@ -616,6 +640,18 @@ footer span { color: var(--accent); }
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- CAREER OBJECTIVE -->
+<section id="objective">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Career Direction</div>
+    <h2 class="section-title">Career <em>Objective</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="detail-card reveal">
+    <p>My objective is to develop into a skilled <strong>Java Backend Developer</strong> by strengthening my foundations in software engineering, Java, Spring Boot, databases and API development. I aim to gain practical experience through academic and personal projects, contribute to collaborative software work, and progressively learn parallel programming, distributed systems and cloud technologies.</p>
   </div>
 </section>
 
@@ -746,6 +782,49 @@ footer span { color: var(--accent); }
   </div>
 </section>
 
+<!-- PROJECT CASE STUDY -->
+<section id="case-study">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Featured Project</div>
+    <h2 class="section-title">Project <em>Case Study</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="case-study">
+    <div class="detail-card reveal">
+      <div class="detail-kicker">Featured project · Food Delivery Backend System</div>
+      <h3>Project overview</h3>
+      <p>The project explores the backend requirements of a food delivery platform, where order-related activities need to be handled by connected services.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-card reveal">
+        <h3>Problem</h3>
+        <p>Order, delivery and payment-related activities need a clear way to communicate while keeping backend responsibilities organized.</p>
+      </div>
+      <div class="detail-card reveal reveal-delay-1">
+        <h3>Proposed solution</h3>
+        <p>The project description uses an event-driven approach, with Kafka for asynchronous communication between backend services.</p>
+      </div>
+      <div class="detail-card reveal">
+        <h3>Technology choices</h3>
+        <p>Java, Spring Boot, Kafka, MySQL and Docker are listed in the project stack. The description also mentions Grafana, Prometheus and Loki for monitoring.</p>
+      </div>
+      <div class="detail-card reveal reveal-delay-1">
+        <h3>Process and implementation</h3>
+        <p>The described implementation separates backend responsibilities into services and uses events for communication. Monitoring and containerization are included in the stated design.</p>
+      </div>
+      <div class="detail-card reveal">
+        <h3>Challenges considered</h3>
+        <p>Key engineering considerations include coordinating asynchronous events, keeping service communication reliable, and observing application behaviour.</p>
+      </div>
+      <div class="detail-card reveal reveal-delay-1">
+        <h3>Role and outcome</h3>
+        <p>Describe your exact individual contribution, what you personally implemented, and the demonstrated result here. Keep this description aligned with the work you actually completed.</p>
+      </div>
+    </div>
+    <p style="color:var(--text3);font-size:.82rem;margin-top:14px;">Note: Add real screenshots and repository/demo links when available. Do not claim implementation or results that you cannot demonstrate.</p>
+  </div>
+</section>
+
 <!-- EDUCATION -->
 <section id="education">
   <div class="section-header reveal">
@@ -769,6 +848,25 @@ footer span { color: var(--accent); }
         </span>
       </div>
     </div>
+  </div>
+</section>
+
+
+<!-- RESUME / CV -->
+<section id="resume">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Download</div>
+    <h2 class="section-title">Resume / <em>CV</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="detail-card reveal" style="text-align:center;">
+    <h3>My Professional CV</h3>
+    <p>A concise overview of my education, technical skills and project work.</p>
+    <div class="cv-action">
+      <!-- Place your actual PDF in the same folder and name it Fahad_Ali_CV.pdf. -->
+      <a class="btn-primary" href="Fahad_Ali_CV.pdf" target="_blank" rel="noopener noreferrer">View / Download CV</a>
+    </div>
+    <p style="font-size:.78rem;color:var(--text3);margin-top:12px;">The CV PDF must be added to the website folder before publishing this link.</p>
   </div>
 </section>
 
@@ -807,7 +905,8 @@ footer span { color: var(--accent); }
 </main>
 
 <footer>
-  <p>Designed &amp; Built by <span>Fahad Ali</span> &nbsp;·&nbsp; Karachi, Pakistan &nbsp;·&nbsp; © 2025</p>
+  <p>Designed &amp; Built by <span>Fahad Ali</span> &nbsp;·&nbsp; Hyderabad, Pakistan &nbsp;·&nbsp; © 2026</p>
+  <p style="margin-top:8px;"><a href="https://github.com/Fahad-Ali3" style="color:var(--accent);text-decoration:none;" target="_blank" rel="noopener noreferrer">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/fahad-a-a22120317/" style="color:var(--accent);text-decoration:none;" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
 </footer>
 
 <button id="scroll-top" title="Back to top">↑</button>
